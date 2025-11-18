@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Boletos </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Concierto en Estadio Roberto Durán</h1>
+        <nav>
+            <button id="nav-register">Registrar </button>
+            <button id="nav-summary"> Resumen</button>
+            <button id="nav-list"> Lista de Ventas</button>
+        </nav>
+    </header>
+    <main>
+        <!-- Vista 1: Formulario de Registro -->
+        <div id="screen-register" class="screen">
+            <section class="container">
+                <h2>Registrar Venta de Boletos</h2>
+                <form id="salesForm">
+                    <label for="customerName">Nombre del Cliente:</label>
+                    <input type="text" id="customerName" required>
+
+                    <label for="category">Categoría de Boletos:</label>
+                    <select id="category" required>
+                        <option value="">Seleccionar Categoría</option>
+                        <option value="vip">VIP - $50.00</option>
+                        <option value="butacas">Butacas - $30.00</option>
+                        <option value="generales">Generales - $15.00</option>
+                    </select>
+
+                    <label for="quantity">Cantidad de Boletos:</label>
+                    <input type="number" id="quantity" min="1" required>
+
+                    <button type="submit">Agregar Venta</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Vista 2: Resumen de Totales -->
+        <div id="screen-summary" class="screen hidden">
+            <section class="container">
+                <h2>Resumen de Ventas</h2>
+                <div class="summary">
+                    <div class="summary-item">
+                        <h3>Total Boletos</h3>
+                        <p class="total" id="totalTickets">0</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Total en Dólares</h3>
+                        <p class="total" id="totalDollars">$0.00</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>VIP</h3>
+                        <p id="vipCount">0 boletos - $0.00</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Butacas</h3>
+                        <p id="butacasCount">0 boletos - $0.00</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Generales</h3>
+                        <p id="generalesCount">0 boletos - $0.00</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Vista 3: Lista de Ventas Individuales -->
+        <div id="screen-list" class="screen hidden">
+            <section class="container">
+                <h2>Lista de Ventas</h2>
+                <div id="salesList"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- El atributo defer asegura que el script se ejecute después de que el HTML se haya analizado por completo -->
+    <script src="script.js" defer></script>
+</body>
+</html>
